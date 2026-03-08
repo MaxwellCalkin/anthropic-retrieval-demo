@@ -46,6 +46,7 @@ class LocalVectorStore(VectorStore):
             self.embedding_norms = np.array([])
 
     def _load_data(self, disk_path: str):
+        self.embeddings = []
         file_type = disk_path.split(".")[-1]
         if file_type == "jsonl":
             with open(disk_path, "r") as f:
@@ -159,6 +160,7 @@ class LocalHybridVectorStore(VectorStore):
 
 
     def _load_data(self, disk_path: str):
+        self.embeddings = []
         file_type = disk_path.split(".")[-1]
         if file_type == "jsonl":
             with open(disk_path, "r") as f:
